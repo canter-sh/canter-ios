@@ -47,6 +47,8 @@ targets:
         product: ProductTree
       - package: ProductTree
         product: ProductTreeAnalytics
+      - package: ProductTree
+        product: ProductTreeHealth
 ```
 
 `Package.swift`:
@@ -60,7 +62,8 @@ targets: [
         name: "YourApp",
         dependencies: [
             .product(name: "ProductTree", package: "canter-ios"),
-            .product(name: "ProductTreeAnalytics", package: "canter-ios")
+            .product(name: "ProductTreeAnalytics", package: "canter-ios"),
+            .product(name: "ProductTreeHealth", package: "canter-ios")
         ]
     )
 ]
