@@ -1,0 +1,22 @@
+Canter SDK for iOS: Licence
+
+Copyright (c) 2026 REAPPS LLC. All rights reserved.
+
+1. Grant. REAPPS LLC grants you a non-exclusive, non-transferable, revocable licence to use the
+   Canter SDK (the "SDK"), in the binary form it is published in, only to build, test and
+   distribute your own applications that use the Canter service under the Canter terms of
+   service.
+2. Redistribution. You may distribute the SDK only as part of your application, compiled into
+   it. You may not distribute, publish, sublicense, sell or host the SDK on its own.
+3. Restrictions. You may not decompile, disassemble or reverse engineer the SDK, or try to derive
+   its source code, except where the law that applies to you allows it despite this term. You may
+   not remove or change its notices.
+4. Ownership. The SDK is licensed, not sold. REAPPS LLC and its licensors keep every right not
+   granted here. This licence grants no right to the Canter name or marks.
+5. Termination. This licence ends if you break it, or when your right to use the Canter service
+   ends. When it ends, stop distributing new builds that contain the SDK.
+6. No warranty. The SDK is provided "as is", without warranty of any kind, express or implied,
+   including merchantability, fitness for a particular purpose and non-infringement.
+7. Liability. To the extent the law allows, REAPPS LLC is not liable for indirect, incidental,
+   special or consequential damages, or for lost profits or data, arising from the SDK or its
+   use.
