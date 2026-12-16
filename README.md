@@ -5,7 +5,7 @@ right moment, and an in-app loop with your users: a roadmap with votes, What's N
 help articles, feedback, referral codes and creator campaigns. Everything you see in the
 [Canter](https://canter.sh) dashboard for your app starts here.
 
-**Alpha · 0.10.0 (prerelease)** · iOS 16+ · Xcode 27 or later · Swift 6
+**Alpha · 0.11.0 (prerelease)** · iOS 16+ · Xcode 27 or later · Swift 6
 
 Canter was called ProductTree. The package, its products and its imports keep that name for now
 (`import ProductTree`).
@@ -15,7 +15,7 @@ Canter was called ProductTree. The package, its products and its imports keep th
 1. In Xcode: **File → Add Package Dependencies…**
 2. Paste `https://github.com/canter-sh/canter-ios`. The package is public: no invitation and no
    GitHub sign-in.
-3. **Dependency Rule:** Up to Next Minor Version, from `0.10.0`.
+3. **Dependency Rule:** Up to Next Minor Version, from `0.11.0`.
 4. Add **ProductTree** to your app target, plus whichever modules you want:
 
 | Product | What it adds | Import |
@@ -25,7 +25,7 @@ Canter was called ProductTree. The package, its products and its imports keep th
 | **ProductTreeFlags** | Feature flags and remote config | `import PTFlags` |
 | **ProductTreeHealth** | Daily crash, hang and exception counts from MetricKit | `import PTHealth` |
 | **ProductTreeCreators** | A creator campaign offer inside your app | `import ProductTreeCreators` |
-| **ProductTreePurchases** | Sends each StoreKit purchase once, after consent, so it can be credited to the creator code the user claimed | `import ProductTreePurchases` |
+| **ProductTreePurchases** | Keeps each StoreKit purchase on the device until it is sent once, so it can be credited to the creator code the user claimed | `import ProductTreePurchases` |
 | **ProductTreeExtension** | The core alone, for app extensions | `import PTKernel` |
 
 ### A generated project
@@ -39,7 +39,7 @@ package goes in that file, not in Xcode's menu.
 packages:
   ProductTree:
     url: https://github.com/canter-sh/canter-ios
-    minorVersion: 0.10.0
+    minorVersion: 0.11.0
 targets:
   YourApp:
     dependencies:
@@ -55,7 +55,7 @@ targets:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/canter-sh/canter-ios", .upToNextMinor(from: "0.10.0"))
+    .package(url: "https://github.com/canter-sh/canter-ios", .upToNextMinor(from: "0.11.0"))
 ],
 targets: [
     .target(
@@ -83,13 +83,13 @@ import PTAnalytics
 import PTHealth
 
 // At launch, e.g. in your App's init:
-ProductTree.configure(apiKey: "pt_live_…")
+ProductTree.configure(apiKey: "pt_live_…")   // sends from the first launch
 ProductTreeSurfaces.enable()       // the rating presenter and the app lifecycle hooks
 PTAnalytics.enable()               // a session event per launch; then track what you like
 PTHealth.enable()                  // daily crash and hang counts
 
-// After your consent moment (an onboarding step or a settings toggle):
-ProductTree.setConsent(.granted)
+// An app that asks first: configure(apiKey:options: .init(consentMode: .required)),
+// then ProductTree.setConsent(.granted) where the person agrees.
 
 // When something good happens, and at a calm moment afterwards:
 ProductTree.Rating.registerSignificantEvent()
@@ -99,10 +99,18 @@ ProductTree.Rating.maybePrompt()
 Then add one key to your **Info.plist**: `PTAppStoreID`, your app's numeric App Store ID. The
 rating prompt uses it for the "Review on the App Store" link.
 
-Nothing is sent with a device identifier until `setConsent(.granted)`. Events tracked before then
-are held in memory and sent once the user agrees, with the time they happened; if the user
-declines, they are dropped. The full guide is at
+By default the SDK sends from the first launch, and your own privacy policy and terms cover what
+it sends. An app that asks first passes `consentMode: .required` to `configure` and calls
+`ProductTree.setConsent(.granted)` where the person agrees: until then nothing is sent with a
+device identifier, and events tracked before it are held in memory and sent with the time they
+happened, or dropped if the person declines. In either mode `ProductTree.setConsent(.denied)`
+stops everything and is kept across launches. If nothing arrives, `await ProductTree.diagnose()`
+says why. The full guide is at
 [canter.sh/docs/sdk-quickstart](https://canter.sh/docs/sdk-quickstart).
+
+**Coming from 0.10.0:** every call compiles unchanged, and one default changes. An app that calls
+`setConsent(.granted)` only after asking must now pass `consentMode: .required`, or it sends
+before the answer.
 
 ## What else you can call
 
@@ -152,12 +160,12 @@ What each module collects, for your App Store privacy label:
 
 | Module | Collected | Notes |
 | --- | --- | --- |
-| **PTKernel** | Device ID · User ID · Email address · Customer support · Product interaction · Other data | The only module that makes a request. The device ID is a random UUID in the Keychain, sent after consent only. After a "no", one request can still leave with it: the user's own request to erase this install, if one was waiting unanswered from before. "Other data" is device model, BCP-47 locale, OS version (major.minor), app version, the build channel (`simulator`, `debug`, `testflight`, `appstore` or `other`), the UTC offset in whole minutes, and an attribution code if you pass one. |
+| **PTKernel** | Device ID · User ID · Email address · Customer support · Product interaction · Other data | The only module that makes a request. The device ID is a random UUID in the Keychain, sent from the first launch by default and only after a yes under `consentMode: .required`. After a "no", one request can still leave with it: the user's own request to erase this install, if one was waiting unanswered from before. "Other data" is device model, BCP-47 locale, OS version (major.minor), app version, the build channel (`simulator`, `debug`, `testflight`, `appstore` or `other`), the UTC offset in whole minutes, and an attribution code if you pass one. |
 | **ProductTree** | Email address · Customer support · Other data | Makes no request. This is where a person types: the feedback sheet's free text and optional email, and a pasted referral code. |
 | **PTHealth** | Crash data · Performance data · Other diagnostic data | Counts only, read from MetricKit. No stack frame, symbol or binary path is read. |
 | **PTAnalytics** | Product interaction · Other usage data | An event is a name, a timestamp, a session UUID, an event UUID and the properties you attach. If you put user content in a property, declare it in your own app's manifest. |
 | **PTFlags** | _nothing_ | Evaluation is local. The signed payload arrives over an HTTPS GET that carries no identifier. A flag read can cause an exposure record, which PTKernel sends and declares; it carries a hash of the value, never the value. |
-| **ProductTreePurchases** | Purchase history | Apple's signed transaction, as Apple issued it, once per original transaction, after consent. It reads StoreKit's transactions and never finishes, buys or prompts. An app that does not link it declares none of this. |
+| **ProductTreePurchases** | Purchase history | Apple's signed transaction, as Apple issued it, once per original transaction, and nothing after a "no". Until the server answers it, the token waits on the device, for up to 30 days. It reads StoreKit's transactions and never finishes, buys or prompts. An app that does not link it declares none of this. |
 | **ProductTreeCreators** | Email address · Other user content | Only what a creator types to be paid by you, and only when they press Join. None of it is joined to the device, the identified user, analytics or attribution. An app that does not link it declares none of this. |
 
 The SDK derives, stores and sends no country or region. The locale it sends carries the region set
@@ -165,6 +173,10 @@ on the device (`en-US`), and no named time zone is sent: only the offset from UT
 
 ## Versions
 
+- **0.11.0** (prerelease), built 2026-12-08 with Xcode 27.1 (Swift 6.4). The SDK sends from the
+  first launch by default and stops on every no. A purchase and a creator code are kept on the
+  device until the server answers them, so a weak network loses neither. `ProductTree.diagnose()`
+  says why nothing arrives. Every 0.10.0 call compiles unchanged.
 - **0.10.0** (prerelease), built 2026-11-11 with Xcode 27.0 (Swift 6.4). The first version
   published here. The ready views speak twelve languages, support is available as functions,
   purchases can be credited to creators, and the SDK says in the console what it is doing.
