@@ -17,38 +17,38 @@ let package = Package(
 	targets: [
 		.binaryTarget(
 			name: "PTKernel",
-			url: "https://github.com/canter-sh/canter-ios/releases/download/0.11.0/PTKernel.xcframework.zip",
-			checksum: "48bb209bf1e8486fe43a36ed4002d4be2051c544dd8f51b23df71f884099a44d"
+			url: "https://github.com/canter-sh/canter-ios/releases/download/0.11.1/PTKernel.xcframework.zip",
+			checksum: "261be37132887bb963e8e14c3390e8ab7894f9e7ef071aa1f71abfd01488b489"
 		),
 		.binaryTarget(
 			name: "ProductTree",
-			url: "https://github.com/canter-sh/canter-ios/releases/download/0.11.0/ProductTree.xcframework.zip",
-			checksum: "78a43436f6abe77384414330fb7e1553f2ebd6a0e1c542bf2cbaf47c25d4d426"
+			url: "https://github.com/canter-sh/canter-ios/releases/download/0.11.1/ProductTree.xcframework.zip",
+			checksum: "316e00b4c06ebca2b124f64a672c80874a7cc8e07eddddd1130d648d24b7327b"
 		),
 		.binaryTarget(
 			name: "PTHealth",
-			url: "https://github.com/canter-sh/canter-ios/releases/download/0.11.0/PTHealth.xcframework.zip",
-			checksum: "dbf485605ccedffdb8322084ceb0bb6c31a6a51806eb7da7873ee915d1bda9d5"
+			url: "https://github.com/canter-sh/canter-ios/releases/download/0.11.1/PTHealth.xcframework.zip",
+			checksum: "049722a3542e831fd31f2608f370400af7e0a1d601102d14a3a0359ce4642690"
 		),
 		.binaryTarget(
 			name: "PTAnalytics",
-			url: "https://github.com/canter-sh/canter-ios/releases/download/0.11.0/PTAnalytics.xcframework.zip",
-			checksum: "1b0d4049eef3911d271cdc606b814074a612b1e0f62994ddb26a973d50eea951"
+			url: "https://github.com/canter-sh/canter-ios/releases/download/0.11.1/PTAnalytics.xcframework.zip",
+			checksum: "82e2e6da1fc1868599a4cbc1c999b2d3d43e886ec4eb20f2212fcacbbbc6d07e"
 		),
 		.binaryTarget(
 			name: "PTFlags",
-			url: "https://github.com/canter-sh/canter-ios/releases/download/0.11.0/PTFlags.xcframework.zip",
-			checksum: "0e212a017ca8e8b2853bd37e503714c95e8e8c0e5473af6472de4db4c56b4e0c"
+			url: "https://github.com/canter-sh/canter-ios/releases/download/0.11.1/PTFlags.xcframework.zip",
+			checksum: "e359cbb1d6dfc2792fef970c36d9fb29fb6545b27f7c5e04c4aa2bac323a7bcb"
 		),
 		.binaryTarget(
 			name: "ProductTreeCreators",
-			url: "https://github.com/canter-sh/canter-ios/releases/download/0.11.0/ProductTreeCreators.xcframework.zip",
-			checksum: "6ff839aa250189e44e88755cb8357996627bc51b8e06228a9e68eedb64bc8e35"
+			url: "https://github.com/canter-sh/canter-ios/releases/download/0.11.1/ProductTreeCreators.xcframework.zip",
+			checksum: "b878d7aa855d8e3445110e277a0e48009555859a87e5a281e4bed3a764bd4ec0"
 		),
 		.binaryTarget(
 			name: "ProductTreePurchases",
-			url: "https://github.com/canter-sh/canter-ios/releases/download/0.11.0/ProductTreePurchases.xcframework.zip",
-			checksum: "43848113ee8a28b0382bc048cabee831e599cabfd724da2721d0f1f8b3b812da"
+			url: "https://github.com/canter-sh/canter-ios/releases/download/0.11.1/ProductTreePurchases.xcframework.zip",
+			checksum: "0dfcc958f0a74d3b602902bb5e1d6c59ad83339bff9c6e216a9d950edca569d7"
 		)
 	]
 )
